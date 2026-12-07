@@ -1,5 +1,31 @@
+import styled from '@emotion/styled';
 import type { Meta, StoryFn } from '@storybook/react-webpack5';
-import MoreActionsButton, { type MoreActionsButtonProps } from '../../components/MoreActionsButton/MoreActionsButton';
+import MoreActionsButton, { type MoreActionsButtonProps } from 'src/components/MoreActionsButton';
+
+const Row = styled.div(({ theme }) => ({
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    width: 320,
+    padding: '12px 8px 12px 16px',
+    borderRadius: 8,
+    border: `1px solid ${theme.borderColors.primary}`,
+    background: theme.backgrounds.primary,
+    color: theme.foregrounds.primary,
+    cursor: 'pointer'
+}));
+
+const VerticalEllipsis = () => (
+    <svg
+        width='24'
+        height='24'
+        viewBox='0 0 24 24'
+        fill='currentColor'
+    >
+        <path d='M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z' />
+    </svg>
+);
 
 export default {
     title: 'Lakefront/MoreActionsButton',
@@ -21,9 +47,32 @@ const Template: StoryFn<MoreActionsButtonProps> = (args) => (
 export const Default = Template.bind({});
 Default.args = {
     items: [
-        { name: 'View Details', onClick: () => alert('Viewing details!') },
-        { name: 'Edit Item', onClick: () => alert('Editing item!') },
-        { name: 'Share', onClick: () => alert('Sharing!') },
-        { name: 'Archive', onClick: () => alert('Archiving!'), disabled: true }
+        { key: 'view', label: 'View Details', onClick: () => alert('Viewing details!') },
+        { key: 'edit', label: 'Edit Item', onClick: () => alert('Editing item!') },
+        { isSeparator: true },
+        { key: 'share', label: 'Share', onClick: () => alert('Sharing!') },
+        { key: 'archive', label: 'Archive', onClick: () => alert('Archiving!'), disabled: true }
     ]
+};
+
+const InRowTemplate: StoryFn<MoreActionsButtonProps> = (args) => (
+    <Row onClick={() => alert('The row was clicked')}>
+        <span>a104</span>
+        <MoreActionsButton {...args} />
+    </Row>
+);
+
+/**
+ * Inside a clickable row, where the menu needs an accessible name of its own and must not let the
+ * click through to the row underneath.
+ */
+export const InAClickableRow = InRowTemplate.bind({});
+InAClickableRow.args = {
+    items: [
+        { key: 'documents', label: 'View documents', onClick: () => alert('Viewing documents!') },
+        { key: 'remove', label: 'Remove', onClick: () => alert('Removing!') }
+    ],
+    ariaLabel: 'actions for a104',
+    stopPropagation: true,
+    triggerIcon: <VerticalEllipsis />
 };
