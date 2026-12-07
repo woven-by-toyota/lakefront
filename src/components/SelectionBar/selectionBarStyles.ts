@@ -35,6 +35,8 @@ export const SelectionCancelButton = styled.button(({ theme }) => ({
     color: theme.foregrounds.primary,
     cursor: 'pointer',
 
+    // currentColor, so the icon follows the button's themed colour rather than the fill attribute
+    // the svg asset carries
     svg: {
         width: 24,
         height: 24,
@@ -65,13 +67,15 @@ export const SelectionLinkButton = styled.button(({ theme }) => ({
 
 /** Pinned to the viewport so the actions stay in thumb reach however long the list is. */
 export const SelectionActionBar = styled.div<{
-    zIndex: number;
+    zIndex?: number;
 }>(({ theme, zIndex }) => ({
     position: 'fixed',
     right: 0,
     bottom: 0,
     left: 0,
-    zIndex,
+    // Just under a dialog, so an action's own modal covers the bar while the bar still floats over
+    // the list and over anything at the popover tier.
+    zIndex: zIndex ?? theme.zIndex.modal - 1,
     display: 'flex',
     alignItems: 'center',
     gap: 10,

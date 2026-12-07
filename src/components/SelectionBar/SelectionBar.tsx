@@ -9,12 +9,6 @@ import {
     SelectionLinkButton
 } from './selectionBarStyles';
 
-/**
- * Sits above the theme's popover tier and below its modal tier, so the action bar floats over the
- * list without covering a dialog opened from one of its actions.
- */
-export const DEFAULT_SELECTION_BAR_Z_INDEX = 1150;
-
 export interface SelectionBarAction {
     /**
      * This is a stable identity for the action, used as its React key.
@@ -64,8 +58,9 @@ export interface SelectionBarProps {
      */
     actions: readonly SelectionBarAction[];
     /**
-     * This is the stacking order of the pinned action bar. It defaults to a value between the
-     * theme's popover and modal tiers.
+     * This is the stacking order of the pinned action bar. It defaults to just below the theme's
+     * modal tier, so a dialog opened from an action covers the bar while the bar still floats over
+     * the list. Set it when the consuming application has its own surface in that range.
      */
     zIndex?: number;
     /**
@@ -92,7 +87,7 @@ const SelectionBar: FC<SelectionBarProps> = ({
     onSelectAll,
     onCancel,
     actions,
-    zIndex = DEFAULT_SELECTION_BAR_Z_INDEX,
+    zIndex,
     className
 }) => {
     const canSelectAll = Boolean(onSelectAll) && totalCount !== undefined && selectedCount < totalCount;

@@ -1,5 +1,6 @@
 import { fireEvent } from '@testing-library/react';
 import { renderWithTheme as render } from 'src/lib/testing';
+import theme from 'src/styles/theme';
 import SelectionBar, { type SelectionBarAction } from '../SelectionBar';
 
 const ACTIONS: SelectionBarAction[] = [
@@ -90,6 +91,26 @@ describe('SelectionBar', () => {
 
         fireEvent.click(getByText('Manage Tags'));
         expect(onDisabledClick).not.toHaveBeenCalled();
+    });
+
+    it('pins the action bar just below the theme modal tier by default', () => {
+        const { getByText } = render(<SelectionBar {...PROPS} />);
+
+        expect(getByText('Bulk Edit').parentElement).toHaveStyle({
+            position: 'fixed',
+            zIndex: theme.zIndex.modal - 1
+        });
+    });
+
+    it('takes a zIndex override', () => {
+        const { getByText } = render(
+            <SelectionBar
+                {...PROPS}
+                zIndex={42}
+            />
+        );
+
+        expect(getByText('Bulk Edit').parentElement).toHaveStyle({ zIndex: 42 });
     });
 
     it('renders no action bar when there are no actions', () => {
