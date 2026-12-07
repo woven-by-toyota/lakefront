@@ -69,6 +69,8 @@ export * from './components/RefreshToolbar';
 export { default as RefreshToolbar } from './components/RefreshToolbar';
 export * from './components/Select';
 export { default as Select } from './components/Select';
+export * from './components/SelectionBar';
+export { default as SelectionBar } from './components/SelectionBar';
 export * from './components/SelectPopover';
 export { default as SelectPopover } from './components/SelectPopover';
 export * from './components/Snackbar';
