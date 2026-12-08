@@ -3,6 +3,8 @@ import usePopover, { PopoverContent, type PortalStyles } from 'src/lib/hooks/use
 import theme from 'src/styles/theme';
 import { ReactComponent as CloseIcon } from './assets/closeIcon.svg';
 import {
+    SHEET_MAX_VIEWPORT_FRACTION,
+    SHEET_MIN_HEIGHT,
     SheetBackdrop,
     SheetBody,
     SheetCloseButton,
@@ -13,12 +15,6 @@ import {
     SheetSurface,
     SheetTitle
 } from './bottomSheetStyles';
-
-/** Below this the header and footer would be all that is left of the sheet. */
-const MIN_HEIGHT = 220;
-
-/** Leaves the sheet short of the very top, so the page behind it stays visible. */
-const MAX_VIEWPORT_FRACTION = 0.95;
 
 export interface BottomSheetProps {
     /**
@@ -190,9 +186,9 @@ const BottomSheet: FC<BottomSheetProps> = ({
 
         // Dragging up grows the sheet, so the delta is inverted
         const next = drag.startHeight + (drag.startY - event.clientY);
-        const limit = Math.round(window.innerHeight * MAX_VIEWPORT_FRACTION);
+        const limit = Math.round(window.innerHeight * SHEET_MAX_VIEWPORT_FRACTION);
 
-        setHeightPx(Math.min(Math.max(next, MIN_HEIGHT), limit));
+        setHeightPx(Math.min(Math.max(next, SHEET_MIN_HEIGHT), limit));
     };
 
     const endDrag = () => {

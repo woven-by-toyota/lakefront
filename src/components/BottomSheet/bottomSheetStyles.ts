@@ -1,10 +1,13 @@
 import styled from '@emotion/styled';
 
-/** Smallest comfortable hit size on a touch screen. The theme carries no sizing tokens. */
-const TOUCH_TARGET_MIN = 44;
-
 /** Height of the strip that responds to the resize drag, so the target is not the 44x4 bar itself. */
 const GRABBER_HEIGHT = 24;
+
+/** Below this the header and footer would be all that is left of the sheet. */
+export const SHEET_MIN_HEIGHT = 220;
+
+/** Leaves the sheet short of the very top, so the page behind it stays visible. */
+export const SHEET_MAX_VIEWPORT_FRACTION = 0.95;
 
 /** How long the sheet takes to rise, matching the easing a drawer normally uses. */
 const SLIDE_MS = 225;
@@ -93,8 +96,8 @@ export const SheetCloseButton = styled.button(({ theme }) => ({
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
-    width: TOUCH_TARGET_MIN,
-    height: TOUCH_TARGET_MIN,
+    width: theme.touchTargets.min,
+    height: theme.touchTargets.min,
     padding: 0,
     border: 'none',
     borderRadius: 4,

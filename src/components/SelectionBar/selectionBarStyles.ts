@@ -1,13 +1,6 @@
 import styled from '@emotion/styled';
 import { hexToRgb } from 'src/styles/stylesUtil';
 
-/**
- * Smallest comfortable hit size on a touch screen, and the taller size used for the primary
- * actions. Applied here rather than taken from the theme, which carries no sizing tokens.
- */
-const TOUCH_TARGET_MIN = 44;
-const TOUCH_TARGET_DEFAULT = 48;
-
 /** Tint strength for the header's background, over the selected colour. */
 const HEADER_TINT_OPACITY = 0.12;
 
@@ -27,8 +20,8 @@ export const SelectionCancelButton = styled.button(({ theme }) => ({
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
-    width: TOUCH_TARGET_MIN,
-    height: TOUCH_TARGET_MIN,
+    width: theme.touchTargets.min,
+    height: theme.touchTargets.min,
     padding: 0,
     border: 'none',
     background: 'none',
@@ -54,7 +47,7 @@ export const SelectionCount = styled.span(({ theme }) => ({
 export const SelectionLinkButton = styled.button(({ theme }) => ({
     flexShrink: 0,
     width: 'max-content',
-    minHeight: TOUCH_TARGET_MIN,
+    minHeight: theme.touchTargets.min,
     padding: '0 4px',
     border: 'none',
     background: 'none',
@@ -92,7 +85,7 @@ export const SelectionActionButton = styled.button<{
 }>(({ theme, isPrimary }) => ({
     flex: '1 1 0',
     width: 'auto',
-    minHeight: TOUCH_TARGET_DEFAULT,
+    minHeight: theme.touchTargets.standard,
     padding: '0 16px',
     borderRadius: 4,
     border: isPrimary ? 'none' : `1px solid ${theme.foregrounds.hyperlink}`,

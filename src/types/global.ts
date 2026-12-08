@@ -1,5 +1,6 @@
 import type borders from '../styles/borders';
 import type colors from '../styles/lakefrontColors';
+import type touchTargets from '../styles/touchTargets';
 import type zIndex from '../styles/zIndex';
 
 /**
@@ -28,6 +29,7 @@ export interface TabDef {
 type ColorsType = typeof colors;
 type BordersType = typeof borders;
 type ZIndexType = typeof zIndex;
+type TouchTargetsType = typeof touchTargets;
 
 interface WidgetStyles {
     primary: string;
@@ -40,6 +42,7 @@ export interface LakefrontTheme {
     colors: ColorsType;
     borders: BordersType;
     zIndex: ZIndexType;
+    touchTargets: TouchTargetsType;
     DARKEN_MOST: number;
     DARKEN_LEAST: number;
     textColors: {

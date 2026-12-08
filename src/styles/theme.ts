@@ -2,12 +2,14 @@ import type { Theme } from '@emotion/react';
 import borders from './borders';
 import colors from './lakefrontColors';
 import { lightenDarkenColor } from './stylesUtil';
+import touchTargets from './touchTargets';
 import zIndex from './zIndex';
 
 const THEME: Theme = {
     colors,
     borders,
     zIndex,
+    touchTargets,
     DARKEN_MOST: -40,
     DARKEN_LEAST: -10,
     textColors: {
@@ -117,6 +119,7 @@ export const DARK_THEME: Theme = {
     colors,
     borders,
     zIndex,
+    touchTargets,
     DARKEN_MOST: -40,
     DARKEN_LEAST: -10,
     textColors: {
