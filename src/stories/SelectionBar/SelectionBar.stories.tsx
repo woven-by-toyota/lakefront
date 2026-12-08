@@ -33,7 +33,7 @@ const Spacer = styled.div({
     height: 88
 });
 
-const ROWS = ['a104', 'a105', 'a106', 'a107'];
+const ROWS = ['Quarterly report', 'Annual summary', 'Audit log', 'Draft notes'];
 
 export default {
     title: 'Lakefront/SelectionBar',
@@ -80,8 +80,8 @@ export const SelectionBar = Template.bind({});
 
 SelectionBar.args = {
     actions: [
-        { key: 'edit', label: 'Bulk Edit', onClick: () => undefined, primary: true },
-        { key: 'tags', label: 'Manage Tags', onClick: () => undefined }
+        { key: 'edit', label: 'Edit', onClick: () => undefined, primary: true },
+        { key: 'archive', label: 'Archive', onClick: () => undefined }
     ]
 };
 

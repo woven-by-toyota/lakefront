@@ -28,7 +28,7 @@ export default {
     }
 } as Meta;
 
-const COLUMNS = ['Base', 'Hub', 'VIN', 'Odometer', 'Asset Number', 'Make and Model', 'Notes', 'Plate'];
+const COLUMNS = ['Name', 'Status', 'Owner', 'Created', 'Updated', 'Size', 'Type', 'Tags'];
 
 const Template: StoryFn<BottomSheetProps> = (args) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -48,7 +48,7 @@ const Template: StoryFn<BottomSheetProps> = (args) => {
 export const BottomSheet = Template.bind({});
 
 BottomSheet.args = {
-    title: 'Card config',
+    title: 'Table settings',
     children: (
         <>
             <Paragraph>Drag the handle at the top to make the sheet taller or shorter.</Paragraph>
