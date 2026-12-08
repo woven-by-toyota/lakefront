@@ -3,6 +3,9 @@ import styled from '@emotion/styled';
 /** Also the right-edge offset the trigger positions the menu by, so the two cannot drift apart. */
 export const ACTIONS_MENU_MIN_WIDTH = 180;
 
+/** Gap below the trigger, so the menu does not sit on top of the button that opened it. */
+export const ACTIONS_MENU_OFFSET = 4;
+
 interface ActionsMenuContainer {
     top: number;
     left: number;

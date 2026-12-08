@@ -4,10 +4,17 @@ import Button from '../Button';
 import type { Icon } from '../Button/buttonUtil';
 import { StyledMenuItem, StyledSeparator } from '../ContextMenu/contextMenuStyles';
 import { ReactComponent as MoreIcon } from './assets/more_horiz.svg';
-import { ACTIONS_MENU_MIN_WIDTH, ActionsMenuContainer } from './moreActionsButonStyles';
+import { ACTIONS_MENU_MIN_WIDTH, ACTIONS_MENU_OFFSET, ActionsMenuContainer } from './moreActionsButonStyles';
 
-/** Clear of the trigger, so the menu does not sit on top of the button that opened it. */
-const MENU_OFFSET = 4;
+/**
+ * A separator carries no identity of its own, so it borrows the key of the item above it. A leading
+ * separator, or one following another separator, has no key to borrow and falls back to position.
+ */
+const separatorKey = (items: MenuItem[], index: number): string => {
+    const previous = items[index - 1];
+
+    return previous && !previous.isSeparator ? `${previous.key}-separator` : `separator-at-${index}`;
+};
 
 export interface MoreActionsButtonProps {
     /**
@@ -74,7 +81,7 @@ const MoreActionsButton: FC<MoreActionsButtonProps> = ({
             // Below the button and aligned to its right edge, so the menu stays on screen when the
             // trigger sits at the end of a row
             setPosition({
-                top: rect.bottom + window.scrollY + MENU_OFFSET,
+                top: rect.bottom + window.scrollY + ACTIONS_MENU_OFFSET,
                 left: rect.right + window.scrollX - ACTIONS_MENU_MIN_WIDTH
             });
         }
@@ -134,8 +141,7 @@ const MoreActionsButton: FC<MoreActionsButtonProps> = ({
                     >
                         {items.map((item, index) => {
                             if (item.isSeparator) {
-                                // biome-ignore lint/suspicious/noArrayIndexKey: a separator carries no identity in MenuItem, so position is the only key available
-                                return <StyledSeparator key={`separator-${index}`} />;
+                                return <StyledSeparator key={separatorKey(items, index)} />;
                             }
                             return (
                                 <StyledMenuItem

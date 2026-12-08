@@ -119,6 +119,35 @@ describe('MoreActionsButton', () => {
         expect(getByLabelText('More actions').querySelector('[data-testid="custom-glyph"]')).toBeInTheDocument();
     });
 
+    it('keys separators without colliding, wherever they sit', () => {
+        const consoleError = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+        const { getByLabelText, getByText } = render(
+            <MoreActionsButton
+                items={[
+                    // leading, so there is no key above it to borrow
+                    { isSeparator: true },
+                    { key: 'view', label: 'View documents', onClick: jest.fn() },
+                    // two in a row, so the second cannot borrow from the first
+                    { isSeparator: true },
+                    { isSeparator: true },
+                    { key: 'remove', label: 'Remove', onClick: jest.fn() }
+                ]}
+            />
+        );
+
+        fireEvent.click(getByLabelText('More actions'));
+
+        expect(getByText('View documents')).toBeInTheDocument();
+        expect(getByText('Remove')).toBeInTheDocument();
+        expect(consoleError).not.toHaveBeenCalledWith(
+            expect.stringContaining('two children with the same key'),
+            expect.anything(),
+            expect.anything()
+        );
+
+        consoleError.mockRestore();
+    });
+
     it('renders a separator between items', () => {
         const { getByLabelText, container } = render(<MoreActionsButton items={ITEMS} />);
 
