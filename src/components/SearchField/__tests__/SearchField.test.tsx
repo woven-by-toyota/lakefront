@@ -4,7 +4,7 @@ import SearchField from '../SearchField';
 
 const PROPS = {
     value: '',
-    placeholder: 'Search vehicle id',
+    placeholder: 'Search by name',
     onSearch: jest.fn()
 };
 
@@ -13,15 +13,15 @@ beforeEach(() => jest.clearAllMocks());
 describe('SearchField', () => {
     it('names the input by its placeholder, and by ariaLabel when given', () => {
         const { getByLabelText, rerender } = render(<SearchField {...PROPS} />);
-        expect(getByLabelText('Search vehicle id')).toBeInTheDocument();
+        expect(getByLabelText('Search by name')).toBeInTheDocument();
 
         rerender(
             <SearchField
                 {...PROPS}
-                ariaLabel='vehicle search'
+                ariaLabel='name search'
             />
         );
-        expect(getByLabelText('vehicle search')).toBeInTheDocument();
+        expect(getByLabelText('name search')).toBeInTheDocument();
     });
 
     it('commits on enter and on blur, but not per keystroke', () => {
@@ -32,27 +32,27 @@ describe('SearchField', () => {
                 onSearch={onSearch}
             />
         );
-        const input = getByLabelText('Search vehicle id');
+        const input = getByLabelText('Search by name');
 
-        fireEvent.change(input, { target: { value: 'a104' } });
+        fireEvent.change(input, { target: { value: 'invoice' } });
         expect(onSearch).not.toHaveBeenCalled();
 
         fireEvent.keyDown(input, { key: 'Enter' });
-        expect(onSearch).toHaveBeenCalledWith('a104');
+        expect(onSearch).toHaveBeenCalledWith('invoice');
 
-        fireEvent.change(input, { target: { value: 'a105' } });
+        fireEvent.change(input, { target: { value: 'receipt' } });
         fireEvent.blur(input);
-        expect(onSearch).toHaveBeenLastCalledWith('a105');
+        expect(onSearch).toHaveBeenLastCalledWith('receipt');
     });
 
     it('takes a term committed elsewhere, so clearing a filter clears the field', () => {
         const { getByLabelText, rerender } = render(
             <SearchField
                 {...PROPS}
-                value='a104'
+                value='invoice'
             />
         );
-        expect(getByLabelText('Search vehicle id')).toHaveValue('a104');
+        expect(getByLabelText('Search by name')).toHaveValue('invoice');
 
         rerender(
             <SearchField
@@ -60,12 +60,12 @@ describe('SearchField', () => {
                 value=''
             />
         );
-        expect(getByLabelText('Search vehicle id')).toHaveValue('');
+        expect(getByLabelText('Search by name')).toHaveValue('');
     });
 
     it('keeps the input at the size that stops iOS zooming the page in', () => {
         const { getByLabelText } = render(<SearchField {...PROPS} />);
 
-        expect(getByLabelText('Search vehicle id')).toHaveStyle({ fontSize: '16px' });
+        expect(getByLabelText('Search by name')).toHaveStyle({ fontSize: '16px' });
     });
 });

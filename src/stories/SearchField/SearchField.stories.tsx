@@ -44,5 +44,5 @@ const Template: StoryFn<SearchFieldProps> = (args) => {
 export const SearchField = Template.bind({});
 
 SearchField.args = {
-    placeholder: 'Search vehicle id'
+    placeholder: 'Search by name'
 };

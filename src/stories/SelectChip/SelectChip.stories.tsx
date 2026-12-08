@@ -12,11 +12,11 @@ const Row = styled.div({
     padding: '0 120px 180px'
 });
 
-const REGIONS = [
+const STATUSES = [
     { label: 'All', value: 'all' },
-    { label: 'West', value: 'west' },
-    { label: 'Midwest', value: 'midwest' },
-    { label: 'A very long region name', value: 'long' }
+    { label: 'Active', value: 'active' },
+    { label: 'Paused', value: 'paused' },
+    { label: 'A very long status name', value: 'long' }
 ];
 
 export default {
@@ -30,14 +30,14 @@ export default {
 } as Meta;
 
 const Template: StoryFn<SelectChipProps> = (args) => {
-    const [region, setRegion] = useState('all');
+    const [status, setStatus] = useState('all');
 
     return (
         <Row>
             <SelectChipComponent
                 {...args}
-                value={region}
-                onChange={setRegion}
+                value={status}
+                onChange={setStatus}
             />
         </Row>
     );
@@ -46,15 +46,15 @@ const Template: StoryFn<SelectChipProps> = (args) => {
 export const SelectChip = Template.bind({});
 
 SelectChip.args = {
-    label: 'Region',
-    options: REGIONS
+    label: 'Status',
+    options: STATUSES
 };
 
 /** With a fixed width, so the pill does not resize as the selection changes. */
 export const FixedWidth = Template.bind({});
 
 FixedWidth.args = {
-    label: 'Region',
-    options: REGIONS,
+    label: 'Status',
+    options: STATUSES,
     width: 170
 };

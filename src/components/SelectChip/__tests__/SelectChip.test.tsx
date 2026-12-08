@@ -4,11 +4,11 @@ import SelectChip from '../SelectChip';
 
 const OPTIONS = [
     { label: 'All', value: 'all' },
-    { label: 'West', value: 'west' }
+    { label: 'Active', value: 'active' }
 ];
 
 const PROPS = {
-    label: 'Region',
+    label: 'Status',
     value: 'all',
     options: OPTIONS,
     onChange: jest.fn()
@@ -20,8 +20,8 @@ describe('SelectChip', () => {
     it('reads as label and value, and names itself for a screen reader', () => {
         const { getByLabelText, getByText } = render(<SelectChip {...PROPS} />);
 
-        expect(getByLabelText('Region')).toBeInTheDocument();
-        expect(getByText('Region:')).toBeInTheDocument();
+        expect(getByLabelText('Status')).toBeInTheDocument();
+        expect(getByText('Status:')).toBeInTheDocument();
         expect(getByText('All')).toBeInTheDocument();
     });
 
@@ -29,11 +29,11 @@ describe('SelectChip', () => {
         const { getByLabelText } = render(
             <SelectChip
                 {...PROPS}
-                ariaLabel='region-dropdown-filter'
+                ariaLabel='status-dropdown-filter'
             />
         );
 
-        expect(getByLabelText('region-dropdown-filter')).toBeInTheDocument();
+        expect(getByLabelText('status-dropdown-filter')).toBeInTheDocument();
     });
 
     it('opens on click and reports which option was picked', () => {
@@ -45,29 +45,29 @@ describe('SelectChip', () => {
             />
         );
 
-        expect(queryByText('West')).not.toBeInTheDocument();
+        expect(queryByText('Active')).not.toBeInTheDocument();
 
-        fireEvent.click(getByLabelText('Region'));
-        expect(getByText('West')).toBeInTheDocument();
+        fireEvent.click(getByLabelText('Status'));
+        expect(getByText('Active')).toBeInTheDocument();
 
-        fireEvent.click(getByText('West'));
-        expect(onChange).toHaveBeenCalledWith('west');
-        expect(queryByText('West')).not.toBeInTheDocument();
+        fireEvent.click(getByText('Active'));
+        expect(onChange).toHaveBeenCalledWith('active');
+        expect(queryByText('Active')).not.toBeInTheDocument();
     });
 
     it('closes on a click outside, which the popover does not do on its own', () => {
         const { getByLabelText, getByText, queryByText } = render(<SelectChip {...PROPS} />);
 
-        fireEvent.click(getByLabelText('Region'));
-        expect(getByText('West')).toBeInTheDocument();
+        fireEvent.click(getByLabelText('Status'));
+        expect(getByText('Active')).toBeInTheDocument();
 
         fireEvent.mouseDown(document.body);
-        expect(queryByText('West')).not.toBeInTheDocument();
+        expect(queryByText('Active')).not.toBeInTheDocument();
     });
 
     it('tracks open state for assistive tech', () => {
         const { getByLabelText } = render(<SelectChip {...PROPS} />);
-        const chip = getByLabelText('Region');
+        const chip = getByLabelText('Status');
 
         expect(chip).toHaveAttribute('aria-expanded', 'false');
         fireEvent.click(chip);

@@ -39,13 +39,13 @@ export default {
 
 const Template: StoryFn<ListToolbarProps> = (args) => {
     const [term, setTerm] = useState('');
-    const [region, setRegion] = useState('all');
+    const [status, setStatus] = useState('all');
 
     return (
         <Phone>
             <ListToolbar
                 {...args}
-                search={{ value: term, placeholder: 'Search vehicle id', onSearch: setTerm }}
+                search={{ value: term, placeholder: 'Search by name', onSearch: setTerm }}
                 filterControl={
                     <FilterToggle
                         type='button'
@@ -56,13 +56,13 @@ const Template: StoryFn<ListToolbarProps> = (args) => {
                 }
                 presets={
                     <SelectChip
-                        label='Region'
-                        value={region}
+                        label='Status'
+                        value={status}
                         options={[
                             { label: 'All', value: 'all' },
-                            { label: 'West', value: 'west' }
+                            { label: 'Active', value: 'active' }
                         ]}
-                        onChange={setRegion}
+                        onChange={setStatus}
                     />
                 }
             />
@@ -74,11 +74,11 @@ export const ListToolbarStory = Template.bind({});
 
 ListToolbarStory.storyName = 'ListToolbar';
 ListToolbarStory.args = {
-    overflowAriaLabel: 'more vehicle actions',
+    overflowAriaLabel: 'more list actions',
     resultCount: '1 - 6 of 203',
     actions: [
-        { key: 'create', label: 'Create Vehicle', onClick: () => alert('Creating!') },
-        { key: 'config', label: 'Card config', onClick: () => alert('Configuring!') },
+        { key: 'create', label: 'New item', onClick: () => alert('Creating!') },
+        { key: 'columns', label: 'Choose columns', onClick: () => alert('Choosing columns!') },
         { isSeparator: true },
         { key: 'refresh', label: 'Refresh', onClick: () => alert('Refreshing!') }
     ]

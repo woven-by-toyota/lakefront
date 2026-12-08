@@ -26,10 +26,10 @@ describe('ListToolbar', () => {
     it('renders the search box when given one', () => {
         const onSearch = jest.fn();
         const { getByLabelText } = render(
-            <ListToolbar search={{ value: '', placeholder: 'Search vehicle id', onSearch }} />
+            <ListToolbar search={{ value: '', placeholder: 'Search by name', onSearch }} />
         );
 
-        fireEvent.keyDown(getByLabelText('Search vehicle id'), { key: 'Enter' });
+        fireEvent.keyDown(getByLabelText('Search by name'), { key: 'Enter' });
         expect(onSearch).toHaveBeenCalled();
     });
 
@@ -38,20 +38,20 @@ describe('ListToolbar', () => {
 
         expect(queryByLabelText('more actions')).not.toBeInTheDocument();
 
-        rerender(<ListToolbar actions={[{ key: 'a', label: 'Card config', onClick: jest.fn() }]} />);
+        rerender(<ListToolbar actions={[{ key: 'a', label: 'Choose columns', onClick: jest.fn() }]} />);
         fireEvent.click(getByLabelText('more actions'));
-        expect(getByText('Card config')).toBeInTheDocument();
+        expect(getByText('Choose columns')).toBeInTheDocument();
     });
 
     it('takes an overflow label override', () => {
         const { getByLabelText } = render(
             <ListToolbar
-                overflowAriaLabel='more vehicle actions'
+                overflowAriaLabel='more list actions'
                 actions={[{ key: 'a', label: 'Refresh', onClick: jest.fn() }]}
             />
         );
 
-        expect(getByLabelText('more vehicle actions')).toBeInTheDocument();
+        expect(getByLabelText('more list actions')).toBeInTheDocument();
     });
 
     it('renders the second row only when there is something for it', () => {
@@ -61,11 +61,11 @@ describe('ListToolbar', () => {
 
         rerender(
             <ListToolbar
-                presets={<span>Region: All</span>}
+                presets={<span>Status: All</span>}
                 resultCount='1 - 6 of 203'
             />
         );
-        expect(getByText('Region: All')).toBeInTheDocument();
+        expect(getByText('Status: All')).toBeInTheDocument();
         expect(getByText('1 - 6 of 203')).toBeInTheDocument();
     });
 
