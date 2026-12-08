@@ -38,6 +38,12 @@ export interface SelectPopoverProps {
      */
     renderInPortal?: boolean;
     /**
+     * Where the popover sits relative to its trigger. `center` keeps it centered, which is the
+     * default. `start` aligns its left edge to the trigger's, for a trigger close to a screen edge
+     * where a centered popover would be clipped.
+     */
+    align?: 'center' | 'start';
+    /**
      * The classes to pass to the select popover.
      */
     className?: string;
@@ -59,6 +65,7 @@ const SelectPopover: FC<SelectPopoverProps> = ({
     portalId,
     renderInPortal = false,
     visible = false,
+    align = 'center',
     className
 }) => {
     const [popoverElement, setPopoverElement] = useState<HTMLElement | null>(null);
@@ -72,7 +79,7 @@ const SelectPopover: FC<SelectPopoverProps> = ({
                 className,
                 styles: {
                     position: 'absolute',
-                    left: `${left + width / 2}px`,
+                    left: `${align === 'start' ? left : left + width / 2}px`,
                     top: `${bottom + window.scrollY}px`
                 }
             };
@@ -81,7 +88,7 @@ const SelectPopover: FC<SelectPopoverProps> = ({
         return {
             className
         };
-    }, [popoverElement, window.scrollY]);
+    }, [popoverElement, window.scrollY, align]);
     const { portal } = usePopover({
         popoverContainer: popoverElement,
         portalStyles,
@@ -104,7 +111,7 @@ const SelectPopover: FC<SelectPopoverProps> = ({
                 deps={[children, options]}
             >
                 {visible && options.length > 0 && (
-                    <StyledSelectPopover>
+                    <StyledSelectPopover align={align}>
                         {options.map(({ name, value, key, disabled }) => (
                             <SelectPopoverItem
                                 key={key ?? name.toString()}

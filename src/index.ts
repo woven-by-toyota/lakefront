@@ -40,6 +40,8 @@ export { default as ItemGrid } from './components/ItemGrid';
 export * from './components/ItemResults';
 
 export { default as ItemResults } from './components/ItemResults';
+export * from './components/ListToolbar';
+export { default as ListToolbar } from './components/ListToolbar';
 export * from './components/Loading';
 
 export { default as Loading } from './components/Loading';
@@ -69,8 +71,12 @@ export * from './components/RadioGroup';
 export { default as RadioGroup } from './components/RadioGroup';
 export * from './components/RefreshToolbar';
 export { default as RefreshToolbar } from './components/RefreshToolbar';
+export * from './components/SearchField';
+export { default as SearchField } from './components/SearchField';
 export * from './components/Select';
 export { default as Select } from './components/Select';
+export * from './components/SelectChip';
+export { default as SelectChip } from './components/SelectChip';
 export * from './components/SelectionBar';
 export { default as SelectionBar } from './components/SelectionBar';
 export * from './components/SelectPopover';
