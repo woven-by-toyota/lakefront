@@ -2,6 +2,8 @@
 
 export * from './components/AnchorCopy';
 export { default as AnchorCopy } from './components/AnchorCopy';
+export * from './components/BottomSheet';
+export { default as BottomSheet } from './components/BottomSheet';
 export * from './components/BoundingBoxes';
 export { default as BoundingBoxes } from './components/BoundingBoxes';
 export * from './components/Breadcrumb';
