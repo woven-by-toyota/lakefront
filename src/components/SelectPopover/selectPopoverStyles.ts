@@ -17,8 +17,7 @@ export const StyledSelectPopover = styled.div<{
     overflow: 'hidden',
     position: 'absolute',
     top: '100%',
-    // Centred on the trigger by default. A trigger that sits against a screen edge wants `start`,
-    // since nothing here pushes the popover back on screen.
+    // Nothing here pushes a clipped popover back on screen, so a trigger near an edge wants `start`.
     ...(align === 'start' ? { left: 0 } : { left: '50%', transform: 'translateX(-55%)' }),
     zIndex: 2,
     color: theme.foregrounds.primary

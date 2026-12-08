@@ -8,7 +8,7 @@ const Row = styled.div({
     display: 'flex',
     alignItems: 'center',
     gap: 8,
-    // The popover is centred on the trigger, so leave room either side of it
+    // The popover is centered on the trigger, so leave room either side of it
     padding: '0 120px 180px'
 });
 

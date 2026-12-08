@@ -38,9 +38,9 @@ export interface SelectPopoverProps {
      */
     renderInPortal?: boolean;
     /**
-     * Where the popover sits relative to its trigger. `center` keeps it centred, which is the
+     * Where the popover sits relative to its trigger. `center` keeps it centered, which is the
      * default. `start` aligns its left edge to the trigger's, for a trigger close to a screen edge
-     * where a centred popover would be clipped.
+     * where a centered popover would be clipped.
      */
     align?: 'center' | 'start';
     /**

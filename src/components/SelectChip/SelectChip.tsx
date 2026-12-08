@@ -96,7 +96,7 @@ const SelectChip: FC<SelectChipProps> = ({
             <SelectPopover
                 visible={isOpen}
                 renderInPortal={renderInPortal}
-                // A chip sits at the edge of a toolbar, where a centred popover would be clipped
+                // A chip sits at the edge of a toolbar, where a centered popover would be clipped
                 align='start'
                 options={options.map((option) => ({
                     key: option.value,
