@@ -6,7 +6,9 @@ export const StyledSelectPopoverWrapper = styled.div(({ theme }) => ({
     color: theme.foregrounds.primary
 }));
 
-export const StyledSelectPopover = styled.div(({ theme }) => ({
+export const StyledSelectPopover = styled.div<{
+    align?: 'center' | 'start';
+}>(({ theme, align = 'center' }) => ({
     backgroundColor: theme.backgrounds.primary,
     border: `1px solid ${theme.borderColors.primary}`,
     borderRadius: 4,
@@ -15,8 +17,9 @@ export const StyledSelectPopover = styled.div(({ theme }) => ({
     overflow: 'hidden',
     position: 'absolute',
     top: '100%',
-    left: '50%',
-    transform: 'translateX(-55%)',
+    // Centred on the trigger by default. A trigger that sits against a screen edge wants `start`,
+    // since nothing here pushes the popover back on screen.
+    ...(align === 'start' ? { left: 0 } : { left: '50%', transform: 'translateX(-55%)' }),
     zIndex: 2,
     color: theme.foregrounds.primary
 }));

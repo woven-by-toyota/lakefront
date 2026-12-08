@@ -1,0 +1,60 @@
+import DocBlock from '.storybook/DocBlock';
+import styled from '@emotion/styled';
+import type { Meta, StoryFn } from '@storybook/react-webpack5';
+import { useState } from 'react';
+import SelectChipComponent, { type SelectChipProps } from 'src/components/SelectChip';
+
+const Row = styled.div({
+    display: 'flex',
+    alignItems: 'center',
+    gap: 8,
+    // The popover is centred on the trigger, so leave room either side of it
+    padding: '0 120px 180px'
+});
+
+const REGIONS = [
+    { label: 'All', value: 'all' },
+    { label: 'West', value: 'west' },
+    { label: 'Midwest', value: 'midwest' },
+    { label: 'A very long region name', value: 'long' }
+];
+
+export default {
+    title: 'Lakefront/SelectChip',
+    component: SelectChipComponent,
+    parameters: {
+        docs: {
+            page: DocBlock
+        }
+    }
+} as Meta;
+
+const Template: StoryFn<SelectChipProps> = (args) => {
+    const [region, setRegion] = useState('all');
+
+    return (
+        <Row>
+            <SelectChipComponent
+                {...args}
+                value={region}
+                onChange={setRegion}
+            />
+        </Row>
+    );
+};
+
+export const SelectChip = Template.bind({});
+
+SelectChip.args = {
+    label: 'Region',
+    options: REGIONS
+};
+
+/** With a fixed width, so the pill does not resize as the selection changes. */
+export const FixedWidth = Template.bind({});
+
+FixedWidth.args = {
+    label: 'Region',
+    options: REGIONS,
+    width: 170
+};
