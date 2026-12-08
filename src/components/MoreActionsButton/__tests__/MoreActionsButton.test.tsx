@@ -5,7 +5,7 @@ import { renderWithTheme as render } from 'src/lib/testing';
 import MoreActionsButton from '../MoreActionsButton';
 
 const ITEMS: MenuItem[] = [
-    { key: 'view', label: 'View documents', onClick: jest.fn() },
+    { key: 'view', label: 'View details', onClick: jest.fn() },
     { isSeparator: true },
     { key: 'archive', label: 'Archive', onClick: jest.fn(), disabled: true }
 ];
@@ -33,13 +33,13 @@ describe('MoreActionsButton', () => {
     it('opens its items on click and closes again on a second click', () => {
         const { getByLabelText, getByText, queryByText } = render(<MoreActionsButton items={ITEMS} />);
 
-        expect(queryByText('View documents')).not.toBeInTheDocument();
+        expect(queryByText('View details')).not.toBeInTheDocument();
 
         fireEvent.click(getByLabelText('More actions'));
-        expect(getByText('View documents')).toBeInTheDocument();
+        expect(getByText('View details')).toBeInTheDocument();
 
         fireEvent.click(getByLabelText('More actions'));
-        expect(queryByText('View documents')).not.toBeInTheDocument();
+        expect(queryByText('View details')).not.toBeInTheDocument();
     });
 
     it('calls an item and closes, and ignores a disabled one', () => {
@@ -48,7 +48,7 @@ describe('MoreActionsButton', () => {
         const { getByLabelText, getByText, queryByText } = render(
             <MoreActionsButton
                 items={[
-                    { key: 'view', label: 'View documents', onClick },
+                    { key: 'view', label: 'View details', onClick },
                     { key: 'archive', label: 'Archive', onClick: onDisabledClick, disabled: true }
                 ]}
             />
@@ -57,11 +57,11 @@ describe('MoreActionsButton', () => {
         fireEvent.click(getByLabelText('More actions'));
         fireEvent.click(getByText('Archive'));
         expect(onDisabledClick).not.toHaveBeenCalled();
-        expect(getByText('View documents')).toBeInTheDocument();
+        expect(getByText('View details')).toBeInTheDocument();
 
-        fireEvent.click(getByText('View documents'));
+        fireEvent.click(getByText('View details'));
         expect(onClick).toHaveBeenCalled();
-        expect(queryByText('View documents')).not.toBeInTheDocument();
+        expect(queryByText('View details')).not.toBeInTheDocument();
     });
 
     it('defaults its accessible name, and takes an override', () => {
@@ -71,10 +71,10 @@ describe('MoreActionsButton', () => {
         rerender(
             <MoreActionsButton
                 items={ITEMS}
-                ariaLabel='actions for a104'
+                ariaLabel='actions for row 3'
             />
         );
-        expect(getByLabelText('actions for a104')).toBeInTheDocument();
+        expect(getByLabelText('actions for row 3')).toBeInTheDocument();
         expect(queryByLabelText('More actions')).not.toBeInTheDocument();
     });
 
@@ -104,7 +104,7 @@ describe('MoreActionsButton', () => {
         fireEvent.click(getByLabelText('More actions'));
         expect(onRowClick).not.toHaveBeenCalled();
 
-        fireEvent.click(getByText('View documents'));
+        fireEvent.click(getByText('View details'));
         expect(onRowClick).not.toHaveBeenCalled();
     });
 
@@ -126,7 +126,7 @@ describe('MoreActionsButton', () => {
                 items={[
                     // leading, so there is no key above it to borrow
                     { isSeparator: true },
-                    { key: 'view', label: 'View documents', onClick: jest.fn() },
+                    { key: 'view', label: 'View details', onClick: jest.fn() },
                     // two in a row, so the second cannot borrow from the first
                     { isSeparator: true },
                     { isSeparator: true },
@@ -137,7 +137,7 @@ describe('MoreActionsButton', () => {
 
         fireEvent.click(getByLabelText('More actions'));
 
-        expect(getByText('View documents')).toBeInTheDocument();
+        expect(getByText('View details')).toBeInTheDocument();
         expect(getByText('Remove')).toBeInTheDocument();
         expect(consoleError).not.toHaveBeenCalledWith(
             expect.stringContaining('two children with the same key'),

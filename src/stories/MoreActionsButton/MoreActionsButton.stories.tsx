@@ -57,7 +57,7 @@ Default.args = {
 
 const InRowTemplate: StoryFn<MoreActionsButtonProps> = (args) => (
     <Row onClick={() => alert('The row was clicked')}>
-        <span>a104</span>
+        <span>Quarterly report</span>
         <MoreActionsButton {...args} />
     </Row>
 );
@@ -69,10 +69,10 @@ const InRowTemplate: StoryFn<MoreActionsButtonProps> = (args) => (
 export const InAClickableRow = InRowTemplate.bind({});
 InAClickableRow.args = {
     items: [
-        { key: 'documents', label: 'View documents', onClick: () => alert('Viewing documents!') },
+        { key: 'details', label: 'View details', onClick: () => alert('Viewing details!') },
         { key: 'remove', label: 'Remove', onClick: () => alert('Removing!') }
     ],
-    ariaLabel: 'actions for a104',
+    ariaLabel: 'actions for Quarterly report',
     stopPropagation: true,
     triggerIcon: <VerticalEllipsis />
 };

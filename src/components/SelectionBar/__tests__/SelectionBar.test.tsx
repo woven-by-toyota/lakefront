@@ -4,8 +4,8 @@ import theme from 'src/styles/theme';
 import SelectionBar, { type SelectionBarAction } from '../SelectionBar';
 
 const ACTIONS: SelectionBarAction[] = [
-    { key: 'edit', label: 'Bulk Edit', onClick: jest.fn(), primary: true },
-    { key: 'tags', label: 'Manage Tags', onClick: jest.fn() }
+    { key: 'edit', label: 'Edit', onClick: jest.fn(), primary: true },
+    { key: 'archive', label: 'Archive', onClick: jest.fn() }
 ];
 
 const PROPS = {
@@ -21,8 +21,8 @@ describe('SelectionBar', () => {
         const { getByText } = render(<SelectionBar {...PROPS} />);
 
         expect(getByText('3 selected')).toBeInTheDocument();
-        expect(getByText('Bulk Edit')).toBeInTheDocument();
-        expect(getByText('Manage Tags')).toBeInTheDocument();
+        expect(getByText('Edit')).toBeInTheDocument();
+        expect(getByText('Archive')).toBeInTheDocument();
     });
 
     it('calls onCancel from the cancel control', () => {
@@ -80,23 +80,23 @@ describe('SelectionBar', () => {
             <SelectionBar
                 {...PROPS}
                 actions={[
-                    { key: 'edit', label: 'Bulk Edit', onClick },
-                    { key: 'tags', label: 'Manage Tags', onClick: onDisabledClick, disabled: true }
+                    { key: 'edit', label: 'Edit', onClick },
+                    { key: 'archive', label: 'Archive', onClick: onDisabledClick, disabled: true }
                 ]}
             />
         );
 
-        fireEvent.click(getByText('Bulk Edit'));
+        fireEvent.click(getByText('Edit'));
         expect(onClick).toHaveBeenCalled();
 
-        fireEvent.click(getByText('Manage Tags'));
+        fireEvent.click(getByText('Archive'));
         expect(onDisabledClick).not.toHaveBeenCalled();
     });
 
     it('pins the action bar just below the theme modal tier by default', () => {
         const { getByText } = render(<SelectionBar {...PROPS} />);
 
-        expect(getByText('Bulk Edit').parentElement).toHaveStyle({
+        expect(getByText('Edit').parentElement).toHaveStyle({
             position: 'fixed',
             zIndex: theme.zIndex.modal - 1
         });
@@ -110,7 +110,7 @@ describe('SelectionBar', () => {
             />
         );
 
-        expect(getByText('Bulk Edit').parentElement).toHaveStyle({ zIndex: 42 });
+        expect(getByText('Edit').parentElement).toHaveStyle({ zIndex: 42 });
     });
 
     it('renders no action bar when there are no actions', () => {
@@ -122,6 +122,6 @@ describe('SelectionBar', () => {
         );
 
         expect(getByText('3 selected')).toBeInTheDocument();
-        expect(queryByText('Bulk Edit')).not.toBeInTheDocument();
+        expect(queryByText('Edit')).not.toBeInTheDocument();
     });
 });

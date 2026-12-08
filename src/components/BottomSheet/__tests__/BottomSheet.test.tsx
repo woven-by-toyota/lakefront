@@ -7,7 +7,7 @@ import BottomSheet from '../BottomSheet';
 const PROPS = {
     open: true,
     onClose: jest.fn(),
-    title: 'Card config'
+    title: 'Table settings'
 };
 
 // jsdom has no IntersectionObserver, which usePopover needs to place the portal
@@ -41,7 +41,7 @@ describe('BottomSheet', () => {
             </BottomSheet>
         );
 
-        expect(getByText('Card config')).toBeInTheDocument();
+        expect(getByText('Table settings')).toBeInTheDocument();
         expect(getByText('Sheet content')).toBeInTheDocument();
         expect(getByText('Save')).toBeInTheDocument();
     });
