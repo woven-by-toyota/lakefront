@@ -228,6 +228,8 @@ export const StyledPinnedDetailsToggle = styled.button<{
     fontSize: 15,
     fontWeight: 600,
     cursor: 'pointer',
+    // The pill's height is fixed, so a wrapped label would be clipped rather than make it taller
+    whiteSpace: 'nowrap',
     boxShadow: `0 6px 16px ${theme.shadowColors.boxShadow}`,
 
     svg: {
