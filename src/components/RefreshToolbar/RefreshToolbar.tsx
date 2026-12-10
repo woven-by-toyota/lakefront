@@ -3,6 +3,7 @@ import Button from 'src/components/Button/Button';
 import { ReactComponent as RefreshIcon } from './assets/refreshIcon.svg';
 import {
     ButtonContainer,
+    LeadingContainer,
     LogoLoadingSpinner,
     RefreshProgressContainer,
     RightSideContainer,
@@ -51,6 +52,13 @@ export interface RefreshToolbarProps {
      * This is to render a custom refresh button.
      */
     refreshButton?: ReactNode;
+    /**
+     * The content to render ahead of the refresh button, for a control that belongs to the page
+     * rather than to the refresh itself, such as a filter pane toggle. Unlike `children` and
+     * `refreshButton` this is kept while the toolbar is refreshing, so a control a user reaches for
+     * does not disappear under them.
+     */
+    leadingComp?: ReactNode;
 }
 
 /**
@@ -72,6 +80,7 @@ const RefreshToolbar: FC<RefreshToolbarProps & ComponentProps<'div'>> = (props) 
         rightComp,
         rightSideText,
         refreshButton,
+        leadingComp,
         ...rest
     } = props;
     return (
@@ -80,6 +89,7 @@ const RefreshToolbar: FC<RefreshToolbarProps & ComponentProps<'div'>> = (props) 
             standalone={standalone}
             {...rest}
         >
+            {leadingComp && <LeadingContainer>{leadingComp}</LeadingContainer>}
             <div>
                 {isRefreshing && (
                     <RefreshProgressContainer>

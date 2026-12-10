@@ -76,6 +76,35 @@ describe('<RefreshToolbar />', () => {
         expect(container.getElementsByClassName('iconChild')).toBeDefined();
     });
 
+    it('renders the leading content', () => {
+        const { container } = render(
+            <RefreshToolbar
+                handleRefresh={() => null}
+                leadingComp={<button type='button'>Filters</button>}
+            />
+        );
+
+        expect(container).toHaveTextContent('Filters');
+    });
+
+    it('keeps the leading content while refreshing, unlike the refresh button and children', () => {
+        const { container } = render(
+            <RefreshToolbar
+                handleRefresh={() => null}
+                isRefreshing={true}
+                refreshProgressLabel='Loading...'
+                leadingComp={<button type='button'>Filters</button>}
+                refreshButton={<button type='button'>Refresh</button>}
+            >
+                <span>Select All</span>
+            </RefreshToolbar>
+        );
+
+        expect(container).toHaveTextContent('Filters');
+        expect(container).not.toHaveTextContent('Refresh');
+        expect(container).not.toHaveTextContent('Select All');
+    });
+
     it('renders right side text', () => {
         const { container } = render(
             <RefreshToolbar

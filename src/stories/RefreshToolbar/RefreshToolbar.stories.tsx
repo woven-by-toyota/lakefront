@@ -92,6 +92,7 @@ const Template: StoryFn<RefreshToolbarProps & ComponentPropsWithoutRef<'div'>> =
                     refreshProgressLabel={args.refreshProgressLabel}
                     rightComp={args.rightComp}
                     refreshButton={args.refreshButton}
+                    leadingComp={args.leadingComp}
                     rightSideText={`Last Updated: ${formattedTime}`}
                     style={{ width: '100%' }}
                 />

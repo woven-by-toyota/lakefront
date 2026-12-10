@@ -16,6 +16,15 @@ export const ToolbarContainer = styled.div<any>(({ standalone, theme }) => ({
     })
 }));
 
+/** Holds `leadingComp` ahead of the refresh button, and keeps it out of the content grid. */
+export const LeadingContainer = styled.div(({ theme }) => ({
+    display: 'flex',
+    alignItems: 'center',
+    flexShrink: 0,
+    marginRight: 8,
+    color: theme.foregrounds.primary
+}));
+
 export const LogoLoadingSpinner = styled(Loading)(({ width, height }) => ({
     'svg path': {
         fill: 'currentColor',
