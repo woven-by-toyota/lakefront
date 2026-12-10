@@ -45,6 +45,19 @@ export interface BottomSheetProps {
      */
     maxHeight?: string;
     /**
+     * The height the sheet opens at, before the handle is dragged. Set it when the sheet's content
+     * is a long list that should open to a usable size rather than to its own height, such as
+     * `90%`. The handle still resizes from there, and dragging takes over as soon as it is used.
+     * Unset, the sheet hugs its content up to `maxHeight`, which is the default behaviour.
+     */
+    initialHeight?: string;
+    /**
+     * Whether dragging the handle down past the sheet's minimum height dismisses it, rather than
+     * stopping at that height. The dismissal happens on release, so dragging back up cancels it.
+     * This defaults to false, leaving the handle as a resize control only.
+     */
+    dismissOnDragDown?: boolean;
+    /**
      * The stacking order of the sheet and its backdrop. It defaults to just below the theme's modal
      * tier, so a dialog opened from inside the sheet is not covered by the sheet's own backdrop.
      * Set it when the consuming application has its own fixed surface in that range.
@@ -79,6 +92,8 @@ const BottomSheet: FC<BottomSheetProps> = ({
     children,
     footer,
     maxHeight = '88vh',
+    initialHeight,
+    dismissOnDragDown = false,
     zIndex = theme.zIndex.modal - 1,
     portalId,
     className
@@ -88,7 +103,7 @@ const BottomSheet: FC<BottomSheetProps> = ({
     // Rendering the sheet only while open keeps its content out of the DOM the rest of the time.
     const [hasEntered, setHasEntered] = useState(false);
     const [heightPx, setHeightPx] = useState<number | null>(null);
-    const dragRef = useRef<{ startY: number; startHeight: number } | null>(null);
+    const dragRef = useRef<{ startY: number; startHeight: number; belowMinimum: boolean } | null>(null);
 
     // The portal takes the backdrop's own class, which is how Modal does it in this library, so the
     // portaled sheet is dimmed and bottom-aligned exactly as the inline container would be
@@ -172,7 +187,8 @@ const BottomSheet: FC<BottomSheetProps> = ({
 
         dragRef.current = {
             startY: event.clientY,
-            startHeight: sheet.getBoundingClientRect().height
+            startHeight: sheet.getBoundingClientRect().height,
+            belowMinimum: false
         };
         event.currentTarget.setPointerCapture(event.pointerId);
     };
@@ -188,11 +204,19 @@ const BottomSheet: FC<BottomSheetProps> = ({
         const next = drag.startHeight + (drag.startY - event.clientY);
         const limit = Math.round(window.innerHeight * SHEET_MAX_VIEWPORT_FRACTION);
 
+        // Recorded rather than acted on, so a drag back above the minimum cancels the dismissal
+        drag.belowMinimum = next < SHEET_MIN_HEIGHT;
         setHeightPx(Math.min(Math.max(next, SHEET_MIN_HEIGHT), limit));
     };
 
     const endDrag = () => {
+        const dismiss = dismissOnDragDown && dragRef.current?.belowMinimum;
+
         dragRef.current = null;
+
+        if (dismiss) {
+            onClose();
+        }
     };
 
     return (
@@ -211,6 +235,7 @@ const BottomSheet: FC<BottomSheetProps> = ({
                         className={className}
                         isOpen={hasEntered}
                         maxHeight={maxHeight}
+                        initialHeight={initialHeight}
                         heightPx={heightPx}
                         role='dialog'
                         aria-modal='true'
