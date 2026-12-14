@@ -84,6 +84,31 @@ describe('Filter', () => {
         expect(h2.textContent).toBe('');
     });
 
+    it('wraps only the pane when a PaneWrapper is given, leaving children in the container', () => {
+        const PaneWrapper = ({ children }) => <div data-testid='pane-wrapper'>{children}</div>;
+        const { getByTestId, getByText } = render(
+            <TestComponent PaneWrapper={PaneWrapper}>
+                <div>Results</div>
+            </TestComponent>
+        );
+
+        const wrapper = getByTestId('pane-wrapper');
+
+        // the pane moves inside the wrapper
+        expect(wrapper.querySelector('.sidePanel')).toBeInTheDocument();
+        // and the consumer's own content stays out of it, so moving the pane does not move the results
+        expect(wrapper).not.toContainElement(getByText('Results'));
+    });
+
+    it('renders the pane unwrapped when no PaneWrapper is given', () => {
+        const { container } = render(<TestComponent />);
+
+        const pane = container.querySelector('.sidePanel');
+
+        expect(pane).toBeInTheDocument();
+        expect(pane.parentElement).toBe(container.firstChild);
+    });
+
     it('toggles the active section', () => {
         const { getByText } = render(<TestComponent />);
 

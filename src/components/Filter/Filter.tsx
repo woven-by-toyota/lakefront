@@ -2,7 +2,16 @@ import { move } from '@dnd-kit/helpers';
 import { DragDropProvider } from '@dnd-kit/react';
 import { isSortableOperation } from '@dnd-kit/react/sortable';
 import queryString from 'query-string';
-import { type ChangeEvent, type ComponentProps, type FC, useCallback, useEffect, useMemo, useState } from 'react';
+import {
+    type ChangeEvent,
+    type ComponentProps,
+    type FC,
+    Fragment,
+    useCallback,
+    useEffect,
+    useMemo,
+    useState
+} from 'react';
 import Select from '../Select';
 import { ReactComponent as FilterIcon } from './assets/filterIcon.svg';
 import { FilterSectionContent, SortableSection } from './components';
@@ -39,6 +48,7 @@ export const Filter: FC<FilterComponentProps & ComponentProps<'div'>> = ({
     FilterBar,
     FilterJSONConfirmationModal,
     FilterJSONInput,
+    PaneWrapper,
     additionalQueryParams,
     children,
     filterHooks,
@@ -215,6 +225,8 @@ export const Filter: FC<FilterComponentProps & ComponentProps<'div'>> = ({
 
     const standardMode = !isJSONInputAllowed || !jsonQueryParams.jsonView;
     const isDragDropEnabled = enableFilterDragDrop;
+    // Fragment rather than a div, so the default adds no element and cannot affect the container's grid
+    const PaneContainer = PaneWrapper ?? Fragment;
 
     return (
         <FilterContainer
@@ -224,145 +236,149 @@ export const Filter: FC<FilterComponentProps & ComponentProps<'div'>> = ({
             className={className}
             {...rest}
         >
-            <SidePanel className='sidePanel'>
-                <FilterHeader className='filterHeader'>
-                    {!isCollapsed &&
-                        (ContextSwitchMenu && isJSONInputAllowed ? (
-                            <ContextSwitchMenu
-                                options={FILTER_MODE_OPTIONS}
-                                value={jsonQueryParams.jsonView ? FilterMode.JSON : FilterMode.FilterUI}
-                                onChange={toggleJsonView}
-                                triggerClassName='filterContextTriggerContent'
-                            />
-                        ) : (
-                            'Filter Results'
-                        ))}
-                    <FilterIcon
-                        className='filterMenuIcon'
-                        onClick={toggleCollapsed}
-                    />
-                </FilterHeader>
-                {filterMapping && Object.keys(filterMapping).length && (
-                    <PresetFiltersContainer>
-                        <Select
-                            aria-label='preset-filter-dropdown'
-                            options={presetFilterDropdownOptions}
-                            onChange={presetFilters}
-                            value={presetFilterValue}
+            <PaneContainer>
+                <SidePanel className='sidePanel'>
+                    <FilterHeader className='filterHeader'>
+                        {!isCollapsed &&
+                            (ContextSwitchMenu && isJSONInputAllowed ? (
+                                <ContextSwitchMenu
+                                    options={FILTER_MODE_OPTIONS}
+                                    value={jsonQueryParams.jsonView ? FilterMode.JSON : FilterMode.FilterUI}
+                                    onChange={toggleJsonView}
+                                    triggerClassName='filterContextTriggerContent'
+                                />
+                            ) : (
+                                'Filter Results'
+                            ))}
+                        <FilterIcon
+                            className='filterMenuIcon'
+                            onClick={toggleCollapsed}
                         />
-                    </PresetFiltersContainer>
-                )}
-                <div className='header-chips'>
+                    </FilterHeader>
+                    {filterMapping && Object.keys(filterMapping).length && (
+                        <PresetFiltersContainer>
+                            <Select
+                                aria-label='preset-filter-dropdown'
+                                options={presetFilterDropdownOptions}
+                                onChange={presetFilters}
+                                value={presetFilterValue}
+                            />
+                        </PresetFiltersContainer>
+                    )}
+                    <div className='header-chips'>
+                        {standardMode && (
+                            <FiltersSection className='filters'>
+                                <FilterChipsContainer className='filter-chips-container'>
+                                    {visibleFilterKeys.map((key) => {
+                                        const itemFilterLabelValues = filters[key].getFilterSectionLabel(
+                                            filterValues[key]
+                                        );
+                                        const itemFilterSectionValues = filters[key].getFilterSectionValues?.(
+                                            filterValues[key]
+                                        );
+
+                                        return (
+                                            <FilterValueChips
+                                                label={filters[key].label}
+                                                resetFilter={resetFilter}
+                                                key={key}
+                                                name={key}
+                                                notDefaultValues={
+                                                    filters[key]
+                                                        ? !filters[key].isDefaultFilterValue(filterValues[key])
+                                                        : false
+                                                }
+                                                value={itemFilterLabelValues}
+                                                values={itemFilterSectionValues}
+                                                visible={true}
+                                            />
+                                        );
+                                    })}
+                                </FilterChipsContainer>
+                                <FilterPaneControls className='filter-pane-controls'>
+                                    <FilterControl
+                                        color='secondary'
+                                        onClick={resetAllFilters}
+                                        className={'filter-pane-reset-button'}
+                                    >
+                                        Reset Filters
+                                    </FilterControl>
+                                </FilterPaneControls>
+                            </FiltersSection>
+                        )}
+                    </div>
                     {standardMode && (
                         <FiltersSection className='filters'>
-                            <FilterChipsContainer className='filter-chips-container'>
-                                {visibleFilterKeys.map((key) => {
-                                    const itemFilterLabelValues = filters[key].getFilterSectionLabel(filterValues[key]);
-                                    const itemFilterSectionValues = filters[key].getFilterSectionValues?.(
-                                        filterValues[key]
-                                    );
-
-                                    return (
-                                        <FilterValueChips
-                                            label={filters[key].label}
-                                            resetFilter={resetFilter}
-                                            key={key}
-                                            name={key}
-                                            notDefaultValues={
-                                                filters[key]
-                                                    ? !filters[key].isDefaultFilterValue(filterValues[key])
-                                                    : false
-                                            }
-                                            value={itemFilterLabelValues}
-                                            values={itemFilterSectionValues}
-                                            visible={true}
-                                        />
-                                    );
-                                })}
-                            </FilterChipsContainer>
-                            <FilterPaneControls className='filter-pane-controls'>
-                                <FilterControl
-                                    color='secondary'
-                                    onClick={resetAllFilters}
-                                    className={'filter-pane-reset-button'}
+                            {isDragDropEnabled ? (
+                                <DragDropProvider
+                                    onDragEnd={handleDragEnd}
+                                    onDragOver={handleDragOver}
                                 >
-                                    Reset Filters
-                                </FilterControl>
-                            </FilterPaneControls>
+                                    {visibleFilterKeys.map((key, index) => (
+                                        <SortableSection
+                                            key={key}
+                                            id={key}
+                                            index={index}
+                                            isDragEnabled={isDragDropEnabled}
+                                        >
+                                            {(handleRef: any) => (
+                                                <FilterSectionContent
+                                                    filterKey={key}
+                                                    filter={filters[key]}
+                                                    activeSection={activeSection}
+                                                    filterValues={filterValues}
+                                                    resetFilter={resetFilter}
+                                                    updateFilter={updateFilter}
+                                                    toggleSection={toggleSection}
+                                                    badgeThreshold={badgeThreshold}
+                                                    pinnedFilters={pinnedFilters}
+                                                    effectiveTogglePinFilter={effectiveTogglePinFilter}
+                                                    isDragEnabled={isDragDropEnabled}
+                                                    dragHandleRef={handleRef}
+                                                />
+                                            )}
+                                        </SortableSection>
+                                    ))}
+                                </DragDropProvider>
+                            ) : (
+                                visibleFilterKeys.map((key) => (
+                                    <section key={key}>
+                                        <FilterSectionContent
+                                            filterKey={key}
+                                            filter={filters[key]}
+                                            activeSection={activeSection}
+                                            filterValues={filterValues}
+                                            resetFilter={resetFilter}
+                                            updateFilter={updateFilter}
+                                            toggleSection={toggleSection}
+                                            badgeThreshold={badgeThreshold}
+                                            pinnedFilters={pinnedFilters}
+                                            effectiveTogglePinFilter={effectiveTogglePinFilter}
+                                        />
+                                    </section>
+                                ))
+                            )}
                         </FiltersSection>
                     )}
-                </div>
-                {standardMode && (
-                    <FiltersSection className='filters'>
-                        {isDragDropEnabled ? (
-                            <DragDropProvider
-                                onDragEnd={handleDragEnd}
-                                onDragOver={handleDragOver}
-                            >
-                                {visibleFilterKeys.map((key, index) => (
-                                    <SortableSection
-                                        key={key}
-                                        id={key}
-                                        index={index}
-                                        isDragEnabled={isDragDropEnabled}
-                                    >
-                                        {(handleRef: any) => (
-                                            <FilterSectionContent
-                                                filterKey={key}
-                                                filter={filters[key]}
-                                                activeSection={activeSection}
-                                                filterValues={filterValues}
-                                                resetFilter={resetFilter}
-                                                updateFilter={updateFilter}
-                                                toggleSection={toggleSection}
-                                                badgeThreshold={badgeThreshold}
-                                                pinnedFilters={pinnedFilters}
-                                                effectiveTogglePinFilter={effectiveTogglePinFilter}
-                                                isDragEnabled={isDragDropEnabled}
-                                                dragHandleRef={handleRef}
-                                            />
-                                        )}
-                                    </SortableSection>
-                                ))}
-                            </DragDropProvider>
-                        ) : (
-                            visibleFilterKeys.map((key) => (
-                                <section key={key}>
-                                    <FilterSectionContent
-                                        filterKey={key}
-                                        filter={filters[key]}
-                                        activeSection={activeSection}
-                                        filterValues={filterValues}
-                                        resetFilter={resetFilter}
-                                        updateFilter={updateFilter}
-                                        toggleSection={toggleSection}
-                                        badgeThreshold={badgeThreshold}
-                                        pinnedFilters={pinnedFilters}
-                                        effectiveTogglePinFilter={effectiveTogglePinFilter}
-                                    />
-                                </section>
-                            ))
-                        )}
-                    </FiltersSection>
-                )}
 
-                {isJSONInputAllowed && jsonQueryParams.jsonView && FilterJSONInput && (
-                    <div className='jsonInputSection'>
-                        <FilterJSONInput
-                            filterHooks={filterHooks}
-                            onInputModifiedChange={setIsJSONInputModified}
+                    {isJSONInputAllowed && jsonQueryParams.jsonView && FilterJSONInput && (
+                        <div className='jsonInputSection'>
+                            <FilterJSONInput
+                                filterHooks={filterHooks}
+                                onInputModifiedChange={setIsJSONInputModified}
+                            />
+                        </div>
+                    )}
+
+                    {isJSONInputAllowed && FilterJSONConfirmationModal && (
+                        <FilterJSONConfirmationModal
+                            modalVisible={isJSONModifiedModalShowing}
+                            handleModalClose={() => setIsJSONModifiedModalShowing(false)}
+                            onConfirm={confirmSwitchToFilterUI}
                         />
-                    </div>
-                )}
-
-                {isJSONInputAllowed && FilterJSONConfirmationModal && (
-                    <FilterJSONConfirmationModal
-                        modalVisible={isJSONModifiedModalShowing}
-                        handleModalClose={() => setIsJSONModifiedModalShowing(false)}
-                        onConfirm={confirmSwitchToFilterUI}
-                    />
-                )}
-            </SidePanel>
+                    )}
+                </SidePanel>
+            </PaneContainer>
 
             {!hideFilterBar && FilterBar && (
                 <FilterBar

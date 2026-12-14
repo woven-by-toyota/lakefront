@@ -171,6 +171,76 @@ describe('BottomSheet', () => {
         expect(surface()).toHaveStyle({ height: '220px' });
     });
 
+    it('opens at initialHeight when given, and the handle still takes over from there', () => {
+        render(
+            <BottomSheet
+                {...PROPS}
+                initialHeight='90%'
+            >
+                content
+            </BottomSheet>
+        );
+
+        const grabber = () => document.querySelector('[aria-label="Resize sheet"]') as HTMLElement;
+        const surface = () => document.querySelector('[role="dialog"]') as HTMLElement;
+        const pointer = (type: string, clientY: number) =>
+            fireEvent(grabber(), new MouseEvent(type, { bubbles: true, clientY }));
+
+        // the sheet opens at the height it was given rather than hugging its content
+        expect(surface()).toHaveStyle({ height: '90%' });
+
+        grabber().setPointerCapture = jest.fn();
+        Object.defineProperty(surface(), 'getBoundingClientRect', {
+            value: () => ({ height: 400 }),
+            configurable: true
+        });
+
+        // and a drag replaces it, so the starting height does not pin the sheet
+        pointer('pointerdown', 500);
+        pointer('pointermove', 400);
+        expect(surface()).toHaveStyle({ height: '500px' });
+    });
+
+    it('dismisses on release when dragged below the floor, and only when asked to', () => {
+        const onClose = jest.fn();
+        render(
+            <BottomSheet
+                {...PROPS}
+                onClose={onClose}
+                dismissOnDragDown
+            >
+                content
+            </BottomSheet>
+        );
+
+        const grabber = () => document.querySelector('[aria-label="Resize sheet"]') as HTMLElement;
+        const surface = () => document.querySelector('[role="dialog"]') as HTMLElement;
+        const pointer = (type: string, clientY: number) =>
+            fireEvent(grabber(), new MouseEvent(type, { bubbles: true, clientY }));
+
+        grabber().setPointerCapture = jest.fn();
+        Object.defineProperty(surface(), 'getBoundingClientRect', {
+            value: () => ({ height: 400 }),
+            configurable: true
+        });
+
+        // dragging past the floor does not close on its own, so the gesture can still be taken back
+        pointer('pointerdown', 500);
+        pointer('pointermove', 5000);
+        expect(onClose).not.toHaveBeenCalled();
+
+        // dragging back above the floor cancels the dismissal
+        pointer('pointermove', 400);
+        pointer('pointerup', 400);
+        expect(onClose).not.toHaveBeenCalled();
+
+        // and releasing below it dismisses
+        pointer('pointerdown', 500);
+        pointer('pointermove', 5000);
+        pointer('pointerup', 5000);
+        expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
     it('reports nothing to analytics, so the caller owns any reporting', () => {
         // The library stays free of app wiring; the consumer wraps onClose if it needs an event
         const source = BottomSheet.toString();

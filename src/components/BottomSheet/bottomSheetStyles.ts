@@ -35,15 +35,17 @@ export const SheetBackdrop = styled.div<{
 export const SheetSurface = styled.div<{
     isOpen: boolean;
     maxHeight: string;
+    initialHeight?: string;
     heightPx?: number | null;
-}>(({ theme, isOpen, maxHeight, heightPx }) => ({
+}>(({ theme, isOpen, maxHeight, initialHeight, heightPx }) => ({
     display: 'flex',
     flexDirection: 'column',
     boxSizing: 'border-box',
     width: '100%',
-    // Hugs its content until the handle is dragged, then takes the height the drag set
+    // Opens at initialHeight when given and hugs its content otherwise, then takes the height the
+    // drag set. The drag wins because it is the more recent instruction from the user.
     maxHeight: heightPx ? 'none' : maxHeight,
-    height: heightPx ? `${heightPx}px` : undefined,
+    height: heightPx ? `${heightPx}px` : initialHeight,
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
     backgroundColor: theme.backgrounds.primary,

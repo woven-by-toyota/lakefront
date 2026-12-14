@@ -326,6 +326,16 @@ export interface FilterComponentProps {
      */
     FilterJSONInput?: FC<FilterJSONInputProps>;
     /**
+     * Wraps the filter pane in a container of the consumer's choosing, for the widths where the pane
+     * cannot sit in the grid beside the results and has to become an overlay or a sheet instead. It
+     * receives the pane as its children.
+     *
+     * This wraps the pane only. `children` below is the consumer's own content and stays in the
+     * filter container either way, so moving the pane does not take the results with it. Defaults to
+     * no wrapper, which renders exactly as before.
+     */
+    PaneWrapper?: FC<{ children?: ReactNode }>;
+    /**
      * The children to display at the bottom of the filter container.
      */
     children?: ReactNode;
