@@ -74,6 +74,11 @@ export interface ModalProps {
      */
     dialogWidth?: false | 'xs' | 'sm' | 'md' | 'lg' | 'xl';
     /**
+     * The max-height of the scrollable dialog body, as a number of pixels or a CSS size string.
+     * This defaults to `min(400px, 50vh)`. Setting to `false` will disable `maxHeight`.
+     */
+    contentMaxHeight?: number | string | false;
+    /**
      * This is the id to assign to the appended div when rendering in a portal.
      * This defaults to `lakefront-portal-container`.
      */
@@ -113,6 +118,7 @@ const Modal: FC<ModalProps> = ({
     showTopDivider = false,
     showBottomDivider = false,
     dialogWidth = 'sm',
+    contentMaxHeight,
     portalId,
     renderInPortal = false,
     className
@@ -219,7 +225,7 @@ const Modal: FC<ModalProps> = ({
                             )}
                             {showTopDivider && <DialogDivider className='dialogDivider' />}
                         </DialogTitleContainer>
-                        <DialogContent>{children}</DialogContent>
+                        <DialogContent contentMaxHeight={contentMaxHeight}>{children}</DialogContent>
                         {showBottomDivider && <DialogDivider className='dialogDivider' />}
                         {actionButton && (
                             <DialogButtonContainer>
