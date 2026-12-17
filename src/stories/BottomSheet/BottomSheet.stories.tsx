@@ -18,6 +18,24 @@ const Paragraph = styled.p(({ theme }) => ({
     color: theme.foregrounds.secondary
 }));
 
+const CustomHeader = styled.div(({ theme }) => ({
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    padding: '8px 8px 8px 16px',
+    borderBottom: `1px solid ${theme.borderColors.primary}`
+}));
+
+const CustomHeaderTitle = styled.h2(({ theme }) => ({
+    flex: '1 0 0',
+    margin: 0,
+    textAlign: 'center',
+    color: theme.foregrounds.primary,
+    fontSize: 18,
+    fontWeight: 700
+}));
+
 export default {
     title: 'Lakefront/BottomSheet',
     component: BottomSheetComponent,
@@ -75,5 +93,19 @@ WithFooter.args = {
             <Button color='secondary'>Reset</Button>
             <Button>Save</Button>
         </>
+    )
+};
+
+/** With a custom header, replacing the built-in title and close button entirely. */
+export const WithCustomHeader = Template.bind({});
+
+WithCustomHeader.args = {
+    ...BottomSheet.args,
+    header: (
+        <CustomHeader>
+            <Button color='secondary'>Cancel</Button>
+            <CustomHeaderTitle>Table settings</CustomHeaderTitle>
+            <Button>Save</Button>
+        </CustomHeader>
     )
 };
