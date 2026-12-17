@@ -8,10 +8,10 @@ import { getSelectOverlayStyles } from './selectStyles';
 /**
  * The react-select half of `Select`, which draws the searchable overlay over the native element.
  *
- * `menuPlacement` defaults to `auto` here, so a select near the foot of a dialog, a sheet or the
- * viewport opens its menu above the control rather than off the bottom edge, where it could be
- * neither scrolled to nor tapped. It sits among the defaults rather than after `rest`, so a consumer
- * asking for a fixed placement still gets one.
+ * Menu placement is left to react-select's own default of `bottom`. `auto` was tried and reverted:
+ * it measures the space inside the nearest scrolling ancestor rather than the viewport, so a select
+ * at the foot of a narrow scrolling panel flipped its menu upward over the controls above it, which
+ * left them unclickable. A consumer that wants the flip can still ask for it.
  */
 const SelectOverlay: FC<SelectProps> = ({
     isSearchable = false,
@@ -61,7 +61,6 @@ const SelectOverlay: FC<SelectProps> = ({
     const commonProps = {
         isDisabled: disabled,
         id: selectId,
-        menuPlacement: 'auto' as const,
         defaultValue: defaultValue,
         value: currentValue,
         options: options,
