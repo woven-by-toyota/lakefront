@@ -146,6 +146,97 @@ describe('Modal', () => {
         });
     });
 
+    describe('dialog width', () => {
+        const maxWidthRule = () => {
+            for (const sheet of document.styleSheets) {
+                for (const rule of sheet.cssRules) {
+                    if (rule.cssText?.includes('max-width')) {
+                        return rule.cssText;
+                    }
+                }
+            }
+            return undefined;
+        };
+
+        it.each(['xs', 'sm', 'md', 'lg', 'xl'])(
+            'floors dialogWidth %s so it stays usable on a narrow viewport',
+            (dialogWidth) => {
+                render(
+                    <Modal
+                        isOpen
+                        dialogWidth={dialogWidth}
+                    >
+                        <div>modalText</div>
+                    </Modal>
+                );
+
+                expect(maxWidthRule()).toMatch(/max-width: max\(\d+%, min\(343px, calc\(100vw - 32px\)\)\)/);
+            }
+        );
+    });
+
+    describe('dialog content height', () => {
+        const dialogContentRule = ({ getByText }) => {
+            const contentClass = getByText('modalText')
+                .parentElement.className.split(' ')
+                .find((name) => name.startsWith('css-'));
+
+            return Array.from(document.styleSheets)
+                .flatMap((sheet) => Array.from(sheet.cssRules))
+                .map((rule) => rule.cssText)
+                .find((cssText) => cssText?.startsWith(`.${contentClass} `));
+        };
+
+        it('caps the scrollable content height relative to viewport height by default', () => {
+            const rendered = render(
+                <Modal isOpen>
+                    <div>modalText</div>
+                </Modal>
+            );
+
+            expect(dialogContentRule(rendered)).toContain('max-height: min(400px, 50vh)');
+        });
+
+        it('uses a pixel maxHeight when contentMaxHeight is a number', () => {
+            const rendered = render(
+                <Modal
+                    isOpen
+                    contentMaxHeight={250}
+                >
+                    <div>modalText</div>
+                </Modal>
+            );
+
+            expect(dialogContentRule(rendered)).toContain('max-height: 250px');
+        });
+
+        it('uses a custom size when contentMaxHeight is a string', () => {
+            const rendered = render(
+                <Modal
+                    isOpen
+                    contentMaxHeight='80vh'
+                >
+                    <div>modalText</div>
+                </Modal>
+            );
+
+            expect(dialogContentRule(rendered)).toContain('max-height: 80vh');
+        });
+
+        it('disables the content maxHeight when contentMaxHeight is false', () => {
+            const rendered = render(
+                <Modal
+                    isOpen
+                    contentMaxHeight={false}
+                >
+                    <div>modalText</div>
+                </Modal>
+            );
+
+            expect(dialogContentRule(rendered)).not.toContain('max-height');
+        });
+    });
+
     describe('modal functionality', () => {
         it('calls handleClose when close icon is clicked', () => {
             const handleClose = jest.fn();
