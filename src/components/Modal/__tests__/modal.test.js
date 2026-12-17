@@ -146,6 +146,35 @@ describe('Modal', () => {
         });
     });
 
+    describe('dialog width', () => {
+        const maxWidthRule = () => {
+            for (const sheet of document.styleSheets) {
+                for (const rule of sheet.cssRules) {
+                    if (rule.cssText?.includes('max-width')) {
+                        return rule.cssText;
+                    }
+                }
+            }
+            return undefined;
+        };
+
+        it.each(['xs', 'sm', 'md', 'lg', 'xl'])(
+            'floors dialogWidth %s so it stays usable on a narrow viewport',
+            (dialogWidth) => {
+                render(
+                    <Modal
+                        isOpen
+                        dialogWidth={dialogWidth}
+                    >
+                        <div>modalText</div>
+                    </Modal>
+                );
+
+                expect(maxWidthRule()).toMatch(/max-width: max\(\d+%, min\(343px, calc\(100vw - 32px\)\)\)/);
+            }
+        );
+    });
+
     describe('modal functionality', () => {
         it('calls handleClose when close icon is clicked', () => {
             const handleClose = jest.fn();

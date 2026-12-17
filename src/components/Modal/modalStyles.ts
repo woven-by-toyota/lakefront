@@ -1,12 +1,14 @@
 import styled from '@emotion/styled';
 import type { ModalProps } from './Modal';
 
+const DIALOG_WIDTH_FLOOR = 'min(343px, calc(100vw - 32px))';
+
 const DIALOG_WIDTHS = {
-    xs: '20%',
-    sm: '30%',
-    md: '40%',
-    lg: '60%',
-    xl: '80%'
+    xs: `max(20%, ${DIALOG_WIDTH_FLOOR})`,
+    sm: `max(30%, ${DIALOG_WIDTH_FLOOR})`,
+    md: `max(40%, ${DIALOG_WIDTH_FLOOR})`,
+    lg: `max(60%, ${DIALOG_WIDTH_FLOOR})`,
+    xl: `max(80%, ${DIALOG_WIDTH_FLOOR})`
 };
 
 export const DialogContainer = styled.div<Pick<ModalProps, 'isOpen'>>(({ isOpen, theme }) => ({
