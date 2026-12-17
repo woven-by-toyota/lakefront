@@ -2,6 +2,7 @@ import styled from '@emotion/styled';
 import type { ModalProps } from './Modal';
 
 const DIALOG_WIDTH_FLOOR = 'min(343px, calc(100vw - 32px))';
+const DEFAULT_CONTENT_MAX_HEIGHT = 'min(400px, 50vh)';
 
 const DIALOG_WIDTHS = {
     xs: `max(20%, ${DIALOG_WIDTH_FLOOR})`,
@@ -64,11 +65,13 @@ export const DialogDivider = styled.div(({ theme }) => ({
     margin: '1em 0'
 }));
 
-export const DialogContent = styled.div<Pick<ModalProps, 'showTopDivider'>>(({ showTopDivider }) => ({
-    marginTop: showTopDivider ? 0 : '1em',
-    maxHeight: 400,
-    overflowY: 'auto'
-}));
+export const DialogContent = styled.div<Pick<ModalProps, 'showTopDivider' | 'contentMaxHeight'>>(
+    ({ showTopDivider, contentMaxHeight }) => ({
+        marginTop: showTopDivider ? 0 : '1em',
+        maxHeight: contentMaxHeight === false ? undefined : (contentMaxHeight ?? DEFAULT_CONTENT_MAX_HEIGHT),
+        overflowY: 'auto'
+    })
+);
 
 export const DialogButtonContainer = styled.div({
     display: 'flex',
