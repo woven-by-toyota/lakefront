@@ -28,9 +28,17 @@ export interface BottomSheetProps {
      */
     onClose(): void;
     /**
-     * The heading shown at the top of the sheet, beside the close control.
+     * The heading shown at the top of the sheet, beside the close control. Ignored when `header`
+     * is given.
      */
-    title: ReactNode;
+    title?: ReactNode;
+    /**
+     * Custom content for the sheet's header row, replacing the built-in title and close button
+     * entirely. Use it when the header needs a different shape than title-plus-close, such as a
+     * cancel control and a confirming action on either side of a centered title. Omit it to keep
+     * the default title-and-close-button row.
+     */
+    header?: ReactNode;
     /**
      * The sheet's main content. It scrolls when it is taller than the sheet.
      */
@@ -89,6 +97,7 @@ const BottomSheet: FC<BottomSheetProps> = ({
     open,
     onClose,
     title,
+    header,
     children,
     footer,
     maxHeight = '88vh',
@@ -228,7 +237,7 @@ const BottomSheet: FC<BottomSheetProps> = ({
         >
             <PopoverContent
                 portal={portal}
-                deps={[open, hasEntered, heightPx, title, children, footer]}
+                deps={[open, hasEntered, heightPx, title, header, children, footer]}
             >
                 {open && (
                     <SheetSurface
@@ -251,16 +260,18 @@ const BottomSheet: FC<BottomSheetProps> = ({
                         >
                             <SheetHandle />
                         </SheetGrabber>
-                        <SheetHeader>
-                            <SheetTitle>{title}</SheetTitle>
-                            <SheetCloseButton
-                                type='button'
-                                aria-label='Close'
-                                onClick={onClose}
-                            >
-                                <CloseIcon />
-                            </SheetCloseButton>
-                        </SheetHeader>
+                        {header ?? (
+                            <SheetHeader>
+                                <SheetTitle>{title}</SheetTitle>
+                                <SheetCloseButton
+                                    type='button'
+                                    aria-label='Close'
+                                    onClick={onClose}
+                                >
+                                    <CloseIcon />
+                                </SheetCloseButton>
+                            </SheetHeader>
+                        )}
                         <SheetBody>{children}</SheetBody>
                         {footer && <SheetFooter>{footer}</SheetFooter>}
                     </SheetSurface>

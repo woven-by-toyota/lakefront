@@ -241,6 +241,21 @@ describe('BottomSheet', () => {
         expect(onClose).toHaveBeenCalledTimes(1);
     });
 
+    it('renders a custom header in place of the title row, close button included', () => {
+        const { getByText, queryByText, queryByLabelText } = render(
+            <BottomSheet
+                {...PROPS}
+                header={<button type='button'>Cancel</button>}
+            >
+                content
+            </BottomSheet>
+        );
+
+        expect(getByText('Cancel')).toBeInTheDocument();
+        expect(queryByText('Table settings')).not.toBeInTheDocument();
+        expect(queryByLabelText('Close')).not.toBeInTheDocument();
+    });
+
     it('reports nothing to analytics, so the caller owns any reporting', () => {
         // The library stays free of app wiring; the consumer wraps onClose if it needs an event
         const source = BottomSheet.toString();
