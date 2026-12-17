@@ -5,6 +5,14 @@ import AsyncSelect from 'react-select/async';
 import type { SelectProps } from './Select';
 import { getSelectOverlayStyles } from './selectStyles';
 
+/**
+ * The react-select half of `Select`, which draws the searchable overlay over the native element.
+ *
+ * `menuPlacement` defaults to `auto` here, so a select near the foot of a dialog, a sheet or the
+ * viewport opens its menu above the control rather than off the bottom edge, where it could be
+ * neither scrolled to nor tapped. It sits among the defaults rather than after `rest`, so a consumer
+ * asking for a fixed placement still gets one.
+ */
 const SelectOverlay: FC<SelectProps> = ({
     isSearchable = false,
     disabled,
@@ -53,13 +61,6 @@ const SelectOverlay: FC<SelectProps> = ({
     const commonProps = {
         isDisabled: disabled,
         id: selectId,
-        /**
-         * Opens the menu upward when there is not room below it, rather than off the bottom of
-         * whatever is holding the select. A menu is often taller than the space under a control near
-         * the foot of a dialog, a sheet or the viewport itself, and a menu that renders past that
-         * edge cannot be scrolled to or tapped. Listed before the caller's own props, so a consumer
-         * that wants a fixed placement can still say so.
-         */
         menuPlacement: 'auto' as const,
         defaultValue: defaultValue,
         value: currentValue,

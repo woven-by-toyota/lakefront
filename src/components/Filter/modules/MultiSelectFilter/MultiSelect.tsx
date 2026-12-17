@@ -16,6 +16,10 @@ const EmptyMenu = () => <></>;
 /**
  * `MultiSelectProps` are the props to be provided to the MultiSelect
  * component.
+ *
+ * Note both selects below set `menuPlacement` to `auto`: a filter near the foot of the pane has less
+ * room under its control than the menu needs, and a menu rendered past that edge is clipped by the
+ * pane and cannot be reached.
  */
 interface MultiSelectProps {
     items: MultiSelectOption[];
@@ -116,11 +120,6 @@ export const MultiSelect: FC<MultiSelectProps> = ({
             onCreateOption={handleCreate}
             options={items}
             styles={getMultiSelectStyles(theme)}
-            /**
-             * Opens the menu upward when there is not room below it. A filter near the foot of the
-             * pane has less space under its control than the menu needs, and a menu rendered past
-             * that edge is clipped by the pane and cannot be reached.
-             */
             menuPlacement='auto'
             theme={(defaultTheme) => ({
                 ...defaultTheme,
@@ -145,11 +144,6 @@ export const MultiSelect: FC<MultiSelectProps> = ({
             onChange={handleChange}
             options={propItems}
             styles={getMultiSelectStyles(theme)}
-            /**
-             * Opens the menu upward when there is not room below it. A filter near the foot of the
-             * pane has less space under its control than the menu needs, and a menu rendered past
-             * that edge is clipped by the pane and cannot be reached.
-             */
             menuPlacement='auto'
             theme={(defaultTheme) => ({
                 ...defaultTheme,
