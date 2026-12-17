@@ -65,9 +65,11 @@ export const getSelectOverlayStyles = (theme: any): SelectOverlayStyles => ({
         cursor: 'pointer',
         display: 'flex',
         ...theme.lettering.primary,
-        height: 40,
+        // A minimum, not a fixed height, so a label that wraps grows its row instead of overlapping the next one
+        minHeight: 40,
         minWidth: 160,
-        padding: '0 12px',
+        overflowWrap: 'anywhere',
+        padding: '8px 12px',
         userSelect: 'none',
         ...(state.isSelected && {
             backgroundColor: theme.backgrounds.primary,
