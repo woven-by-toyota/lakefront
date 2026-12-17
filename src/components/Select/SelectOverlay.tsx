@@ -53,6 +53,14 @@ const SelectOverlay: FC<SelectProps> = ({
     const commonProps = {
         isDisabled: disabled,
         id: selectId,
+        /**
+         * Opens the menu upward when there is not room below it, rather than off the bottom of
+         * whatever is holding the select. A menu is often taller than the space under a control near
+         * the foot of a dialog, a sheet or the viewport itself, and a menu that renders past that
+         * edge cannot be scrolled to or tapped. Listed before the caller's own props, so a consumer
+         * that wants a fixed placement can still say so.
+         */
+        menuPlacement: 'auto' as const,
         defaultValue: defaultValue,
         value: currentValue,
         options: options,
